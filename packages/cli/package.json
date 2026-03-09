@@ -1,0 +1,63 @@
+{
+  "name": "@dotback/cli",
+  "version": "0.1.0",
+  "description": "CLI for dotback - chezmoi-based dotfiles backup & restore system for Omarchy",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "dot": "./dist/cli.js",
+    "dotback": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "dotfiles",
+    "backup",
+    "restore",
+    "chezmoi",
+    "cli",
+    "tui",
+    "omarchy",
+    "arch-linux",
+    "config"
+  ],
+  "author": "Ryan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/dotback.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/dotback#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/dotback/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@dotback/core": "workspace:*",
+    "@dotback/services": "workspace:*",
+    "@dotback/ui": "workspace:*",
+    "commander": "^13.0.0",
+    "execa": "^9.5.2",
+    "picocolors": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
